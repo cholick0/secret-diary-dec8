@@ -8,8 +8,8 @@ const chars = [...entry].length;
 if (chars < 1 || chars > 280 || entry.trim().length === 0) {
   throw new Error(`gate: entry must be 1-280 non-blank chars, got ${chars}`);
 }
-if (!/^[^.!?]+[.!?]$/.test(entry)) {
-  throw new Error("gate: entry must be one single sentence");
+if (!/^[^.!?\r\n]+[.!?]$/.test(entry)) {
+  throw new Error("gate: entry must be one single sentence on one line");
 }
 
 const dir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
